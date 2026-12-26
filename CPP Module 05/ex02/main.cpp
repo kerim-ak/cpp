@@ -39,11 +39,16 @@ int main() {
 	boss.signForm(pardon);			// succeeds
 	boss.executeForm(pardon);		// succeeds
 
-	std::cout << "\n=== 4. Polymorphic delete via AForm* ===" << std::endl;
+	std::cout << "\n=== 4. Polymorphic delete via AForm* & OCF copy ===" << std::endl;
 	AForm *poly = new PresidentialPardonForm("Ford Prefect");
 	boss.signForm(*poly);
 	boss.executeForm(*poly);
 	delete poly;
+
+	PresidentialPardonForm orig("Trillian");
+	boss.signForm(orig);
+	PresidentialPardonForm copy(orig);
+	boss.executeForm(copy);			// already signed via copy constructor
 
 	return 0;
 }

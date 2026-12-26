@@ -35,10 +35,19 @@ int main() {
 		delete form;
 	}
 
-	std::cout << "\n=== 4. Unknown form name ===" << std::endl;
+	std::cout << "\n=== 4. Unknown form name & low-grade execution ===" << std::endl;
 	form = someRandomIntern.makeForm("coffee making", "Boss");
 	if (!form)
 		std::cout << "Returned NULL as expected." << std::endl;
+
+	Intern		internCopy(someRandomIntern);
+	Bureaucrat	newbie("Newbie", 150);
+	form = internCopy.makeForm("presidential pardon", "Zaphod");
+	if (form) {
+		newbie.signForm(*form);		// fails: grade too low
+		newbie.executeForm(*form);	// fails: not signed
+		delete form;
+	}
 
 	return 0;
 }

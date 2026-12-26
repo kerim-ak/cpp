@@ -13,12 +13,14 @@ int main() {
 		std::cout << "Exception: " << e.what() << std::endl;
 	}
 
-	std::cout << "\n=== Copy constructor & assignment ===" << std::endl;
+	std::cout << "\n=== Default constructor, copy constructor & assignment ===" << std::endl;
 	try {
+		Bureaucrat def;
 		Bureaucrat bob("Bob", 42);
 		Bureaucrat copy(bob);
 		Bureaucrat assigned("Charlie", 100);
 		assigned = bob;
+		std::cout << "Default:  " << def << std::endl;
 		std::cout << "Original: " << bob << std::endl;
 		std::cout << "Copy:     " << copy << std::endl;
 		std::cout << "Assigned: " << assigned << std::endl;
